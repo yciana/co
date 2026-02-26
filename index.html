@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ROCOCO SANDALS STORE </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { 
+            font-family: 'Georgia', serif; 
+            margin:0; 
+            scroll-behavior: smooth;
+        }
+
+        nav { 
+            background:#ff9fe2; 
+            padding:15px; 
+            position:sticky; 
+            top:0; 
+        }
+
+        nav a { 
+            color:white; 
+            margin:15px; 
+            text-decoration:none; 
+            font-weight:bold;
+        }
+
+        nav a:hover { 
+            color:rgb(255, 0, 170); 
+        }
+
+        section {
+            display: none;
+            padding:60px 20px;
+            min-height:100vh;
+        }
+
+        #home {
+            background:#faa5a5;
+            text-align:center;
+        }
+
+        #products {
+            background:rgb(249, 209, 209);
+        }
+
+        .container { 
+            display:flex; 
+            flex-wrap:wrap; 
+            justify-content:center; 
+        }
+
+        .product { 
+            border:1px solid #ccc; 
+            margin:15px; 
+            padding:15px; 
+            width:220px; 
+            text-align:center; 
+            border-radius:8px;
+            box-shadow:0 2px 5px rgba(255, 137, 137, 0.1);
+        }
+
+        .product img { 
+            width:250px; 
+            height:300px; 
+        }
+
+        button {
+            padding:8px 12px;
+            background:rgb(255, 48, 172);
+            border:none;
+            cursor:pointer;
+            color:white;
+            border-radius:4px;
+        }
+
+        button:hover {
+            background:rgb(255, 190, 242);
+        }
+
+        #product-details {
+            background:#ffcaf6;
+            text-align:center;
+        }
+
+        #about {
+            background:#eee;
+            text-align:center;
+        }
+
+        footer { 
+            background:#f78bd7; 
+            color:white; 
+            text-align:center; 
+            padding:15px; 
+        }
+        #contact{
+            text-align:center;
+        }
+
+        #contact form{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:10px;
+        }
+
+        #contact input,
+        #contact select {
+        width:250px;
+        padding:10px;
+        border-radius:6px;
+        border:1px solid #ffb1ed;
+        }
+
+    </style>
+</head>
+
+<body>
+    <script>
+      function showPage(pageId) {
+
+    document.querySelectorAll("section").forEach(section => {
+        section.style.display = "none";
+    });
+
+    document.getElementById(pageId).style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+
+window.onload = function() {
+    showPage("home");
+};
+</script>
+
+
+<nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('products')">Products</a>
+    <a href="#" onclick="showPage('about')">About</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+</nav>
+    <div style="position:fixed; left:20px; top:70px; font-weight:bold; background:rgb(255, 180, 230); padding:8px; border-radius:5px;">
+    🛒 Cart: <span id="cart-count">0</span> |
+    Total: ₱<span id="total-price">0</span>
+    </div>
+
+<section id="home">
+    <h1>Luxury You Can Walk In</h1>
+    <p>Each pair is made to give you the perfect blend of fashion and comfort, so you can step out with confidence and grace.</p>
+
+    <img src="image/rococologo.png" width="50%" height="50%"> <br> <br>
+
+    <button onclick="showPage('products')">Shop Now</button>
+</section>
+
+<section id="products">
+    <h2 style="text-align:center;">ROCOCO SANDALS COLLECTION</h2>
+    <div class="container">
+
+        <div class="product">
+            <img src="image/s1.png">
+            <h3>Cream Satin Classic Heels</h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="image/s2.png">
+            <h3>Blush Pink Lace-Up Heels </h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        <div class="product">
+            <img src="image/s3.png">
+            <h3>Pearl Embellished Flats</h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        <div class="product">
+            <img src="image/s4.png">
+            <h3>Black Buckle Strap Shoes</h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        <div class="product">
+            <img src="image/s5.png">
+            <h3>Cream Floral Platform Heels</h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        <div class="product">
+            <img src="image/s6.png">
+            <h3>Pink Floral Strap Heels</h3>
+           <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        <div class="product">
+            <img src="image/s7.png">
+            <h3>Black Bow Mary Jane Heels</h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        <div class="product">
+            <img src="image/s8.png">
+            <h3>Pink Lace-Up Platform Boots</h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        <div class="product">
+            <img src="image/s9.png">
+            <h3>White Lace-Up Platform Boots</h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        <div class="product">
+            <img src="image/s10.png">
+            <h3>Pink Fur-Lined Ankle Boots</h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        <div class="product">
+            <img src="image/s11.png">
+            <h3>White Fur Trim Heeled Boots</h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        
+        <div class="product">
+            <img src="image/s12.png">
+            <h3>Black Fur Collar Boots  </h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        
+        <div class="product">
+            <img src="image/s13.png">
+            <h3>Cream Fur Lace-Up Boots</h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        
+        <div class="product">
+            <img src="image/s14.png">
+            <h3>Pink Bow Platform Heels</h3>
+            <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+        
+        <div class="product">
+            <img src="image/s15.png">
+            <h3>Blue Bow Platform Heels</h3>
+           <p style="font-weight:bold;">₱5,799</p>
+            <button onclick="addToCart(5799)">Add to Cart</button> 
+        </div>
+
+    </div>
+</section>
+
+
+<section id="about">
+    <h2>About</h2>
+    <p style="text-align: left;">
+
+        Our brand is inspired by soft elegance, vintage romance, and the delicate details that make every outfit feel special. <br><br>
+        From graceful heels and charming platforms to cozy boots with feminine accents, each pair is created to bring beauty, <br><br>
+        comfort, and confidence into your everyday life.
+
+        We focus on thoughtful design — elegant silhouettes, gentle colors, lace, bows, pearls, and carefully crafted finishes. <br><br>
+        Every style is made to help you express your unique personality, whether your look is sweet, bold, classic, or whimsical.
+
+        Rococo Sandals Shop is more than a footwear brand — it’s a celebration of femininity, creativity, and stepping into your <br><br>
+        own story with confidence.
+    </p> Walk softly. Stand boldly. Shine beautifully.</p>
+</section>
+
+<section id="contact">
+<h2>Contact us Here!</h2>
+<p>Join our ledger of enthusiasts.</p>
+<h2 style="text-align:center"></h2>
+
+    <form>
+         
+        
+        <input type="text" name="Nameinput" placeholder=" Name" ><br>
+
+        <input type="email" name="PasswordInput" placeholder="Email" ><br>
+        <input type="Phone" name="phoneInput" placeholder="Phone"><br>
+        <input type="submit" value="Register"><br>
+
+    
+    </form>
+
+    <p style="margin-top:20px;">
+        📧 Email: rococosandalsshop@gmail.com <br>
+        📞 Phone: 09915827409 <br>
+        📍 Address: 0528 Mabalact City
+    </p>
+</section>
+
+<footer>
+    © 2026 ROCOCO SANDALS | All Rights Reserved
+</footer>
+<script>
+function showPage(pageId) {
+
+    document.querySelectorAll("section").forEach(section => {
+        section.style.display = "none";
+    });
+
+    document.getElementById(pageId).style.display = "block";
+}
+
+window.onload = function() {
+    showPage("home");
+};
+</script>
+  <script>
+let count = 0;
+let total = 0;
+
+function addToCart(price) {
+    count++;
+    total += price;
+
+    document.getElementById("cart-count").innerText = count;
+    document.getElementById("total-price").innerText =
+        total.toLocaleString();
+}
+</script>
+
+</body> 
+</html
